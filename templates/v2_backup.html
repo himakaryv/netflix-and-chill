@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netflix &amp; Chill · Tonight's Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f0e4;--card:#fffaf0;--ink:#1a1714;--muted:#6b625a;--rule:#d9cfbd;--red:#d2391f;--red-soft:#f6ddd3;
+  --serif:'Playfair Display',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.4;
+  background-image:radial-gradient(rgba(0,0,0,.025) 1px,transparent 1px);background-size:4px 4px}
+.app{height:100vh;display:grid;grid-template-rows:auto 1fr auto;padding:20px 40px 14px;gap:16px;max-width:1600px;margin:0 auto}
+.kicker{font:600 13px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
+/* header */
+header{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:12px;border-bottom:3px double var(--ink)}
+.logo{font:900 54px/.95 var(--serif);letter-spacing:-.02em}
+.logo em{color:var(--red);font-style:italic;font-weight:700}
+.tag{font:italic 500 19px var(--serif);color:var(--muted);margin-top:6px}
+.meta{text-align:right}
+.clock{font:700 30px/1 var(--serif)}
+.live{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font:600 14px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--red);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(210,57,31,.6)}70%{box-shadow:0 0 0 10px rgba(210,57,31,0)}100%{box-shadow:0 0 0 0 rgba(210,57,31,0)}}
+/* main */
+main{display:grid;grid-template-columns:34% 1fr;gap:36px;min-height:0}
+.left{display:flex;flex-direction:column;gap:14px;min-height:0}
+.drop{position:relative;height:150px;flex:none;background:var(--card);border:1.5px dashed var(--ink);border-radius:4px;display:grid;place-items:center;text-align:center;cursor:pointer;overflow:hidden;font:italic 600 20px var(--serif);color:var(--muted);padding:0 14px}
+.drop.over{background:var(--red-soft);border-color:var(--red)}
+.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.drop .fn{font:600 15px var(--sans);color:var(--ink);word-break:break-all}
+.drop .clr{position:absolute;top:6px;right:8px;z-index:2;background:var(--ink);color:#fff;border:0;border-radius:50%;width:24px;height:24px;font:700 14px/1 var(--sans);cursor:pointer}
+.handles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.handle{display:flex;align-items:center;background:var(--card);border:1.5px solid var(--ink);border-radius:4px;padding:0 10px;min-width:0}
+.handle input{flex:1;border:0;background:transparent;font:600 16px var(--sans);padding:9px 4px;outline:none;color:var(--ink);min-width:0}
+.weights{margin-top:-4px;text-align:center;font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#dish{text-align:center;font:italic 500 17px var(--serif);color:var(--red);margin-top:6px}
+#dish:empty{display:none}
+#go{background:var(--red);color:#fff;border:0;border-radius:4px;padding:18px;font:700 25px var(--serif);cursor:pointer;
+  box-shadow:6px 6px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+#go:hover{transform:translate(-1px,-1px);box-shadow:7px 7px 0 var(--ink)}
+#go:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
+#go:disabled{opacity:.7;cursor:wait}
+.kitchen{flex:1;min-height:0;background:var(--ink);color:var(--card);border-radius:4px;padding:16px 20px;display:flex;flex-direction:column}
+.kitchen .kicker{color:#ff8a6e}
+.kitchen h3{font:700 24px var(--serif);margin:6px 0 8px}
+.count{display:flex;align-items:baseline;gap:10px;padding:8px 0 10px;border-bottom:1px solid rgba(255,255,255,.2)}
+.count b{font:900 40px/1 var(--serif);color:#ff8a6e;font-variant-numeric:tabular-nums}
+.count span{font-size:16px;opacity:.85}
+#feed{list-style:none;overflow:hidden;flex:1;margin-top:6px}
+#feed li{display:flex;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:16px;opacity:.35;transition:opacity .3s}
+#feed li.on,#feed li.done,#feed li.bad{opacity:1}
+#feed .ic{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:15px;flex:none}
+#feed .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#feed .st{font:600 14px var(--sans);white-space:nowrap;color:#bfb6a8}
+#feed li.done .st{color:#8fd19e}
+#feed li.bad .st{color:#ff8a6e;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.25);border-top-color:#ff8a6e;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* menu card */
+.menu{background:var(--card);border:1.5px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:10px;min-height:0;display:flex}
+.menu-in{border:1px solid var(--ink);outline:1px solid var(--rule);outline-offset:-6px;flex:1;padding:14px 30px 10px;display:flex;flex-direction:column;min-height:0}
+.menu-head{text-align:center;border-bottom:3px double var(--ink);padding-bottom:8px}
+.menu-head h2{font:italic 700 34px/1.1 var(--serif)}
+.menu-head .kicker{display:block;margin-bottom:4px}
+#headline{font:500 16px var(--sans);color:var(--muted);margin-top:2px;min-height:20px}
+#courses{flex:1;display:grid;grid-template-rows:repeat(3,1fr);min-height:0}
+.course{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:10px 0;border-bottom:1px solid var(--rule);min-height:0;overflow:hidden}
+.course:last-child{border-bottom:0}
+.course .g{padding-top:6px}
+.course .g .kicker{display:block}
+.course .g .n{font:italic 700 40px/1 var(--serif);color:var(--red);margin-top:6px}
+.title{font:700 34px/1.05 var(--serif);letter-spacing:-.01em}
+.line{display:flex;align-items:center;gap:12px;margin-top:5px;flex-wrap:wrap}
+.m{font:500 15px var(--sans);color:var(--muted)}
+.badge{font:700 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#fff;padding:4px 10px;border-radius:2px;background:#777}
+.b-netflix{background:#e50914}.b-max{background:#5b2ee6}.b-prime{background:#00a8e1}.b-apple{background:#000}
+.why{font:italic 500 19px/1.3 var(--serif);margin-top:5px}
+.tweet{display:inline-block;margin-top:6px;background:#eef3f8;border:1px solid #d3dde8;border-radius:14px 14px 14px 3px;padding:5px 12px;font:500 14px/1.35 var(--sans);color:#24303c;max-width:100%}
+.tweet b{color:#1d6fb8}
+.ph{color:var(--muted);font:italic 500 22px var(--serif);opacity:.75}
+.ph-bar{height:10px;background:var(--rule);border-radius:5px;margin-top:10px;opacity:.6}
+.err{margin:auto;text-align:center;font:italic 500 24px var(--serif);color:var(--red);max-width:80%}
+.fade{opacity:0;transform:translateY(12px);animation:in .6s ease forwards}
+@keyframes in{to{opacity:1;transform:none}}
+.shop .ph{animation:breathe 2s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.35}}
+footer{display:flex;justify-content:space-between;align-items:center;gap:30px;border-top:1px solid var(--rule);padding-top:10px;font-size:16px}
+#taste{font:italic 500 18px var(--serif);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#taste b{font-style:normal;font-family:var(--sans);font-weight:700;color:var(--red);font-size:14px;letter-spacing:.1em;text-transform:uppercase;margin-right:8px}
+.pw{font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.pw em{color:var(--red);font-style:normal}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div>
+      <div class="logo">Netflix <em>&amp;</em> Chill</div>
+      <div class="tag">Tonight's Menu: freshly released, served to your taste.</div>
+    </div>
+    <div class="meta">
+      <div class="clock" id="now">—</div>
+      <div class="live"><span class="dot"></span><span id="rule">—</span></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="left">
+      <label class="drop" id="drop"><input type="file" id="photo" accept="image/*,.heic,.heif" hidden><span id="dropTxt">🍽️ Got food? Drop the plate (optional)</span></label>
+      <div class="handles">
+        <label class="handle"><input id="handle" placeholder="@X (optional)" autocomplete="off" spellcheck="false"></label>
+        <label class="handle"><input id="insta" placeholder="@Instagram (optional)" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <button id="go">Serve tonight's menu &rarr;</button>
+      <div class="weights">50% your Netflix · 40% fresh releases + buzz · 10% your plate</div>
+      <div class="kitchen">
+        <span class="kicker">Live scraping feed</span>
+        <h3>In the kitchen (Apify)</h3>
+        <div class="count"><span>Pantry stocked:</span><b id="cnt">0</b><span>items scraped live</span></div>
+        <ul id="feed"></ul>
+      </div>
+    </section>
+
+    <section class="menu"><div class="menu-in">
+      <div class="menu-head">
+        <span class="kicker">The pairing menu · three courses</span>
+        <h2>Tonight's Menu</h2>
+        <div id="headline">Fresh from the markets, chosen for your palate.</div>
+      </div>
+      <div id="dish"></div>
+      <div id="courses"></div>
+    </div></section>
+  </main>
+
+  <footer>
+    <div id="taste"><b>Your taste</b>What your Netflix + X say: — waiting to be served —</div>
+    <div class="pw">Powered by <em>Apify Actors</em> · Claude</div>
+  </footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// --- time & bedtime rule (from index.html) ---
+let weekend, minsToBed, dayName, clock;
+function tickClock() {
+  const now = new Date(), day = now.getDay();
+  weekend = day === 0 || day === 6 || (day === 5 && now.getHours() >= 17);
+  const bed = new Date(now); bed.setHours(23, 0, 0, 0); if (bed < now) bed.setDate(bed.getDate() + 1);
+  minsToBed = Math.round((bed - now) / 60000);
+  dayName = now.toLocaleDateString([], {weekday: 'long'}); clock = now.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'});
+  $('now').textContent = `${dayName} · ${clock}`;
+  const maxRun = Math.max(85, minsToBed - 20);
+  $('rule').textContent = weekend ? 'weekend · stay up late' : `weeknight · under ${Math.floor(maxRun/60)}h ${maxRun%60}m, bed by 11`;
+}
+tickClock(); setInterval(tickClock, 10000);
+
+// --- feed ---
+const FAKE = ['Reading your plate', 'Weighing your Netflix history', 'Checking fresh releases', "X · buzz on tonight's picks", 'Claude · plating the menu'];
+function icon(n) {
+  n = String(n).toLowerCase();
+  if (n.includes('rotten')) return '🍅'; if (n.includes('netflix')) return '🎬'; if (n.includes('justwatch')) return '📺';
+  if (n.includes('google')) return '🔎'; if (n.startsWith('x') || n.includes('twitter') || n.includes('tweet')) return '𝕏';
+  if (n.includes('claude')) return '✳'; if (n.includes('plate')) return '🍽️'; if (n.includes('insta')) return '📸';
+  if (n.includes('fresh') || n.includes('release')) return '🆕'; return '🥄';
+}
+function row(name, cls, st) { return `<li class="${cls}"><span class="ic">${icon(name)}</span><span class="nm">${esc(name)}</span><span class="st">${st}</span></li>`; }
+function showFake() { $('feed').innerHTML = FAKE.map(n => row(n, '', 'queued')).join(''); }
+showFake();
+
+// --- pantry status (pre-scraped) ---
+let busy = false, statusReady = false;
+async function pollStatus() {
+  try {
+    const r = await fetch('/api/status'); const s = await r.json();
+    statusReady = !!s.ready;
+    if (!busy) {
+      const src = Array.isArray(s.sources) ? s.sources : [];
+      if (s.ready) { showSources(src); countUp(s.scraped_count ?? 0); }
+      else {
+        $('feed').innerHTML = src.length ? src.map(x => x && x.ok !== undefined && x.items ? row(x.name || 'source', 'done', `✓ ${x.items}`) : row(x?.name || 'source', 'on', '<span class="spin"></span>')).join('')
+          : row('Stocking the pantry', 'on', '<span class="spin"></span>');
+        $('cnt').textContent = s.scraped_count ?? 0;
+      }
+    }
+  } catch {}
+  if (!statusReady) setTimeout(pollStatus, 3000);
+}
+pollStatus();
+
+let timer, counter;
+function animateFake() {
+  showFake();
+  const lis = [...$('feed').children]; let i = 0, t0 = Date.now(), last = Date.now();
+  const step = () => {
+    if (i > 0 && i <= lis.length) { const p = lis[i-1]; p.className = 'done'; p.querySelector('.st').textContent = `✓ · ${((Date.now()-last)/1000).toFixed(1)}s`; last = Date.now(); }
+    if (i < lis.length) { lis[i].className = 'on'; lis[i].querySelector('.st').innerHTML = '<span class="spin"></span>'; }
+    i++;
+    if (i < lis.length) timer = setTimeout(step, 2200 + Math.random() * 2600);
+  };
+  step();
+  let c = 0; $('cnt').textContent = '0';
+  counter = setInterval(() => { c += Math.floor(Math.random() * 4); $('cnt').textContent = c; }, 350);
+}
+function stopFake() { clearTimeout(timer); clearInterval(counter); }
+function showSources(src) {
+  if (!Array.isArray(src) || !src.length) { [...$('feed').children].forEach(li => { if (li.className !== 'done') { li.className = 'done'; li.querySelector('.st').textContent = '✓'; } }); return; }
+  $('feed').innerHTML = src.map(s => {
+    const ok = s && s.ok !== false;
+    const secs = typeof s?.secs === 'number' ? ` · ${s.secs.toFixed(1)}s` : '';
+    const st = ok ? `✓ ${s?.items ?? 0}${secs}` : `✗ ${esc(s?.note || 'failed')}`;
+    return row(s?.name || 'source', ok ? 'done' : 'bad', st);
+  }).join('');
+}
+function countUp(n) {
+  n = +n || 0; const from = +$('cnt').textContent || 0, t0 = performance.now();
+  const f = t => { const k = Math.min(1, (t - t0) / 900); $('cnt').textContent = Math.round(from + (n - from) * k); if (k < 1) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+}
+
+// --- menu ---
+const GENRES = ['Drama', 'Laughs', 'Action'], NUMS = ['i.', 'ii.', 'iii.'];
+function emptyMenu(shop) {
+  $('courses').innerHTML = GENRES.map((g, i) => `<div class="course ${shop ? 'shop' : ''}"><div class="g"><span class="kicker">${g}</span><div class="n">${NUMS[i]}</div></div>
+    <div><div class="ph">— chef is shopping the markets —</div><div class="ph-bar" style="width:${70 - i*10}%"></div><div class="ph-bar" style="width:${50 + i*8}%"></div></div></div>`).join('');
+}
+emptyMenu(false);
+function badge(p) {
+  const s = String(p || '').toLowerCase(); let c = '';
+  if (s.includes('netflix')) c = 'b-netflix'; else if (s === 'max' || s.includes('hbo') || s.startsWith('max')) c = 'b-max';
+  else if (s.includes('prime') || s.includes('amazon')) c = 'b-prime'; else if (s.includes('apple')) c = 'b-apple';
+  return p ? `<span class="badge ${c}">${esc(p)}</span>` : '';
+}
+function trunc(s, n) { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+function render(d) {
+  const picks = Array.isArray(d.picks) ? d.picks : [];
+  const ordered = GENRES.map(g => picks.find(p => String(p?.genre || '').toLowerCase() === g.toLowerCase())).map((p, i) => p || picks.filter(x => !GENRES.some(g => g.toLowerCase() === String(x?.genre||'').toLowerCase()))[i] || null);
+  if (!picks.length) { $('courses').innerHTML = `<div class="err">The kitchen came back empty-handed. Try again?</div>`; }
+  else $('courses').innerHTML = ordered.map((p, i) => {
+    if (!p) return `<div class="course fade" style="animation-delay:${i*.35}s"><div class="g"><span class="kicker">${GENRES[i]}</span><div class="n">${NUMS[i]}</div></div><div class="ph">— sold out tonight —</div></div>`;
+    const meta = [p.year, p.runtime_min ? `${Math.floor(p.runtime_min/60)}h ${p.runtime_min%60}m` : '', p.release_date ? `released ${p.release_date}` : ''].filter(Boolean).map(esc).join(' · ');
+    const b = Array.isArray(p.buzz) ? p.buzz.find(x => x && x.text) : null;
+    const tw = b ? `<div class="tweet"><b>@${esc(String(b.user || 'someone').replace(/^@/, ''))}:</b> ${esc(trunc(b.text, 110))}</div>` : '';
+    return `<div class="course fade" style="animation-delay:${i*.35}s"><div class="g"><span class="kicker">${esc(p.genre || GENRES[i])}</span><div class="n">${NUMS[i]}</div></div>
+      <div><div class="title">${esc(p.title || 'Untitled')}</div>
+      <div class="line"><span class="m">${meta}</span>${badge(p.platform)}</div>
+      ${p.why ? `<div class="why">${esc(p.why)}</div>` : ''}${tw}</div></div>`;
+  }).join('');
+  if (d.headline) $('headline').textContent = d.headline;
+  $('taste').innerHTML = `<b>Your taste</b>What your Netflix + X say: ${esc(d.taste || '—')}`;
+}
+
+// --- go ---
+async function serve() {
+  const handle = $('handle').value.trim().replace(/^@/, '');
+  const insta = $('insta').value.trim().replace(/^@/, '');
+  tickClock(); busy = true; $('dish').textContent = '';
+  $('go').disabled = true; $('go').innerHTML = 'Cooking<span class="spin" style="margin-left:12px"></span>';
+  $('headline').textContent = handle ? `Shopping the markets for @${handle}…` : 'Shopping the markets…';
+  emptyMenu(true); animateFake();
+  let d;
+  try {
+    const fd = new FormData();
+    if (photoFile) fd.append('photo', photoFile);
+    fd.append('handle', handle); fd.append('insta', insta); fd.append('when', `${dayName} ${clock}`);
+    fd.append('mins_to_bed', String(minsToBed)); fd.append('weekend', weekend ? '1' : '0');
+    const r = await fetch('/api/tonight', {method: 'POST', body: fd});
+    try { d = await r.json(); } catch { d = {error: `Server returned ${r.status}`}; }
+  } catch (e) { d = {error: e.message || 'Network error'}; }
+  stopFake();
+  d = d || {};
+  showSources(d.sources);
+  countUp(d.scraped_count ?? $('cnt').textContent);
+  if (d.error) {
+    $('courses').innerHTML = `<div class="err fade">The kitchen hit a snag.<br><small style="font-size:17px;color:var(--muted)">${esc(d.error)}</small></div>`;
+    $('headline').textContent = 'Apologies from the chef.';
+  } else {
+    render(d);
+    if (d.dish && d.dish.name) $('dish').textContent = `Paired with your ${d.dish.name}${d.dish.note ? ': ' + d.dish.note : ''}`;
+    if (!d.headline && typeof d.secs === 'number') $('headline').textContent = `Plated in ${d.secs.toFixed(0)}s, fresh from the markets.`;
+  }
+  $('go').disabled = false; $('go').innerHTML = 'Serve tonight\'s menu &rarr;'; busy = false;
+}
+$('go').onclick = serve;
+['handle', 'insta'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') serve(); }));
+
+// --- photo drop ---
+let photoFile = null;
+const DROP_TXT = '🍽️ Got food? Drop the plate (optional)';
+function setPhoto(f) {
+  photoFile = f || null; const dz = $('drop');
+  dz.querySelectorAll('img,.clr').forEach(e => e.remove());
+  if (!f) { $('dropTxt').className = ''; $('dropTxt').textContent = DROP_TXT; $('photo').value = ''; return; }
+  $('dropTxt').className = 'fn'; $('dropTxt').textContent = f.name;
+  const clr = document.createElement('button'); clr.className = 'clr'; clr.type = 'button'; clr.textContent = '×';
+  clr.onclick = e => { e.preventDefault(); e.stopPropagation(); setPhoto(null); };
+  dz.appendChild(clr);
+  if (!/heic|heif/i.test(f.type + f.name)) {
+    const img = new Image(); img.onload = () => URL.revokeObjectURL(img.src); img.onerror = () => img.remove();
+    img.src = URL.createObjectURL(f); dz.insertBefore(img, clr);
+  }
+}
+$('photo').onchange = e => setPhoto(e.target.files[0]);
+const dz = $('drop');
+['dragenter', 'dragover'].forEach(t => dz.addEventListener(t, e => { e.preventDefault(); dz.classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => dz.addEventListener(t, e => { e.preventDefault(); dz.classList.remove('over'); }));
+dz.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) setPhoto(f); });
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Netflix &amp; Chill</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e50914;--claude:#d97757;--apify:#97d700;--bg:#0b0b0b;--card:#181818;--mute:#9a9a9a}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
+body{zoom:.88;background:var(--bg);color:#fff;font-family:Inter,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 44px;background:linear-gradient(180deg,#000 0%,transparent);flex:none}
+.logo{font:400 84px 'Bebas Neue';color:var(--red);letter-spacing:2px}.logo span{color:#fff}
+.right{display:flex;gap:14px;align-items:center;font-size:15px;color:var(--mute)}
+.clock b{color:#fff}
+.pill{border-radius:4px;padding:5px 10px;font-weight:800;font-size:13px}
+.p-apify{background:var(--apify);color:#000}.p-claude{background:var(--claude);color:#fff}
+main{flex:1;display:grid;grid-template-columns:330px 1fr;gap:34px;padding:6px 44px 0;min-height:0}
+/* left */
+.side{display:flex;flex-direction:column;gap:12px;min-height:0}
+.plate{height:210px;flex:none;border-radius:8px;background:#141414 center/contain no-repeat;border:2px dashed #333;display:grid;place-items:center;cursor:pointer;color:var(--mute);text-align:center;font-weight:600}
+.plate.has{border:2px solid #333}.plate.has span{display:none}
+.inputs{display:flex;gap:8px}.inputs input{flex:1;min-width:0;background:#222;border:1px solid #333;color:#fff;border-radius:4px;padding:10px;font:600 14px Inter}
+.play{background:var(--red);color:#fff;border:0;border-radius:6px;padding:16px;font:800 20px Inter;cursor:pointer;display:flex;gap:10px;justify-content:center;align-items:center}
+.play:hover{background:#f6121d}.play:disabled{opacity:.6}
+.kitchen{flex:1;min-height:0;overflow:hidden;background:#111;border-radius:8px;padding:12px 14px;border-left:4px solid var(--apify)}
+.kitchen h4{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--apify);margin-bottom:6px}
+.big{font:400 40px 'Bebas Neue';line-height:1}.big small{font:600 13px Inter;color:var(--mute);margin-left:6px}
+.src{font-size:13px;color:#ccc;padding:3px 0;display:flex;justify-content:space-between;gap:8px;white-space:nowrap;overflow:hidden}
+.src i{font-style:normal;color:var(--mute)}.ok{color:#46d369}.bad{color:#777}
+/* hero */
+.hero{display:flex;flex-direction:column;min-height:0}
+.eyebrow{color:var(--claude);font-weight:800;letter-spacing:.15em;font-size:14px;text-transform:uppercase}
+h1{font:400 58px 'Bebas Neue';line-height:.95;margin:6px 0 4px;letter-spacing:1px}
+.taste{font-size:19px;color:#ddd;min-height:28px}.taste b{color:var(--claude)}
+.row-title{font-weight:800;font-size:22px;margin:16px 0 10px}
+.cards{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;min-height:0;padding-bottom:10px}
+.card{background:var(--card);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;opacity:0;transform:scale(.96) translateY(16px);transition:.5s;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.card.show{opacity:1;transform:none}.card:hover{transform:scale(1.03);outline:2px solid #fff}
+.poster{flex:1;min-height:130px;position:relative;display:flex;align-items:flex-end;padding:16px}
+.poster h2{font:400 36px 'Bebas Neue';line-height:.95;text-shadow:0 3px 18px #000;position:relative}
+.badge{position:absolute;top:12px;left:12px;background:var(--red);font:400 18px 'Bebas Neue';padding:2px 8px;border-radius:2px;letter-spacing:1px}
+.genre{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.6);font-size:12px;font-weight:800;padding:4px 8px;border-radius:3px;letter-spacing:.1em;text-transform:uppercase}
+.info{padding:12px 16px 16px}
+.meta{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mute);font-weight:600}
+.match{color:#46d369;font-weight:800}
+.why{margin-top:8px;font-size:16px;line-height:1.35;font-weight:600}
+.why .because{color:var(--claude)}
+.buzz{margin-top:8px;font-size:13px;color:var(--mute);border-left:2px solid #1d9bf0;padding-left:8px}
+.empty{grid-column:1/-1;display:grid;place-items:center;border:1px dashed #333;border-radius:8px;color:var(--mute);font-size:20px}
+.dish{font-size:15px;color:var(--mute);margin-top:4px;min-height:20px}.dish b{color:#fff}
+footer{flex:none;padding:8px 44px 12px;font-size:13px;color:var(--mute);display:flex;gap:10px;align-items:center}
+.np{margin-left:auto;cursor:pointer}.np b{color:#fff}
+.eq{display:inline-flex;gap:2px;height:12px;align-items:flex-end;margin-right:6px}.eq i{width:3px;background:var(--red);animation:eq .8s infinite alternate}.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{from{height:2px}to{height:12px}}
+</style></head><body>
+<nav>
+  <div class="logo">NETFLIX <span>&amp; CHILL</span></div>
+  <div class="right"><span class="clock" id="clock"></span><span class="pill p-apify">⚡ Apify</span><span class="pill p-claude">✳ Claude</span></div>
+</nav>
+<main>
+  <aside class="side">
+    <label class="plate" id="plate"><input type="file" id="file" accept="image/*,.heic" hidden><span>🍽️ Drop your plate<br><small>(optional)</small></span></label>
+    <div class="inputs"><input id="handle" placeholder="@X"><input id="insta" placeholder="@Instagram"></div>
+    <button class="play" id="go">▶ Play tonight</button>
+    <div class="kitchen"><h4>⚡ Scraped live by Apify</h4>
+      <div class="big" id="count">…<small>items in the pantry</small></div>
+      <div id="srcs"></div></div>
+  </aside>
+  <section class="hero">
+    <div class="eyebrow" id="eyebrow">Your food is getting cold.</div>
+    <h1 id="h1">What are we watching tonight?</h1>
+    <div class="taste" id="taste"></div>
+    <div class="dish" id="dish"></div>
+    <div class="row-title">Top Picks for You Tonight</div>
+    <div class="cards" id="cards"><div class="empty">Your Netflix history × fresh releases × your plate</div></div>
+  </section>
+</main>
+<footer><span>Your Netflix history 50% · Fresh releases + buzz 40% · Your plate 10%</span>
+  <span class="np" id="np" title="music">🎷 <b>Careless Whisper</b> · George Michael</span></footer>
+<div id="yt" style="position:absolute;width:1px;height:1px;overflow:hidden;opacity:0"></div>
+<script>
+const $=id=>document.getElementById(id);let file=null,playing=false;
+const now=new Date(),day=now.getDay(),weekend=day==0||day==6||(day==5&&now.getHours()>=17);
+const bed=new Date(now);bed.setHours(23,0,0,0);if(bed<now)bed.setDate(bed.getDate()+1);const minsToBed=Math.round((bed-now)/6e4);
+const dayName=now.toLocaleDateString([],{weekday:'long'}),clk=now.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+$('clock').innerHTML=`<b>${dayName} ${clk}</b> · ${weekend?'weekend':'weeknight, bed by 11'}`;
+function music(on){playing=on;if(on)window.open('https://www.youtube.com/results?search_query=george+michael+careless+whisper+official+video','music');
+  $('np').innerHTML=(on?'<span class="eq"><i></i><i></i><i></i></span>':'🎷 ')+'<b>Careless Whisper</b> · George Michael'+(on?' · ⏸':'');}
+$('np').onclick=()=>music(!playing);
+$('file').onchange=e=>{file=e.target.files[0];if(!file)return;$('plate').style.backgroundImage=`url(${URL.createObjectURL(file)})`;$('plate').classList.add('has');};
+function srcRows(list){$('srcs').innerHTML=(list||[]).map(s=>`<div class="src"><span class="${s.ok?'ok':'bad'}">${s.ok?'✓':'✗'} ${s.name}</span><i>${s.ok?(s.items+' · '+s.secs+'s'):''}</i></div>`).join('');}
+async function poll(){try{const d=await (await fetch('/api/status')).json();$('count').innerHTML=`${d.scraped_count}<small>${d.ready?'items scraped · pantry stocked':'scraping…'}</small>`;srcRows(d.sources);if(!d.ready)setTimeout(poll,3000);}catch(e){setTimeout(poll,3000)}}poll();
+const grads=['linear-gradient(160deg,#3b0a0a,#b20710 55%,#1a0000)','linear-gradient(160deg,#2b1a05,#d97757 55%,#1a0f00)','linear-gradient(160deg,#050a1f,#1f3c88 55%,#000)'];
+const msgs=['Reading your plate…','Weighing 726 titles of your Netflix…','Checking what just dropped…','Asking X what people think…','Claude is plating your menu…'];
+$('go').onclick=async()=>{
+  $('go').disabled=true;let i=0;$('cards').innerHTML=`<div class="empty" id="ld">${msgs[0]}</div>`;
+  const t=setInterval(()=>{i=(i+1)%msgs.length;const l=$('ld');if(l)l.textContent=msgs[i]},2500);
+  const fd=new FormData();if(file)fd.append('photo',file);fd.append('handle',$('handle').value);fd.append('insta',$('insta').value);
+  fd.append('when',`${dayName} ${clk}`);fd.append('mins_to_bed',minsToBed);fd.append('weekend',weekend?'1':'0');
+  try{const d=await (await fetch('/api/tonight',{method:'POST',body:fd})).json();clearInterval(t);if(d.error)throw new Error(d.error);render(d);}
+  catch(e){clearInterval(t);$('cards').innerHTML=`<div class="empty">${e.message}</div>`}
+  $('go').disabled=false;};
+function esc(s){return String(s||'').replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}
+function render(d){
+  $('eyebrow').textContent='Your food is getting cold. Here’s tonight’s menu';$('h1').textContent=d.headline||'Tonight';
+  $('taste').innerHTML=d.taste?`<b>Your taste:</b> ${esc(d.taste)}`:'';
+  $('dish').innerHTML=d.dish&&d.dish.name?`🍽️ Paired with your <b>${esc(d.dish.name)}</b>: ${esc(d.dish.note)}`:'';
+  $('count').innerHTML=`${d.scraped_count||0}<small>items scraped live</small>`;srcRows(d.sources);
+  $('cards').innerHTML=(d.picks||[]).map((p,k)=>{const why=esc(p.why).replace(/^Because you[^,]*,?/,m=>`<span class="because">${m}</span>`);
+    const b=(p.buzz||[])[0];const rt=p.runtime_min?`${Math.floor(p.runtime_min/60)}h ${p.runtime_min%60}m`:'';
+    return `<div class="card"><div class="poster" style="background:${p.poster?`linear-gradient(180deg,transparent 45%,rgba(0,0,0,.9)),url(${p.poster}) center/cover`:grads[k%3]}"><span class="badge">${esc(p.platform)}</span><span class="genre">${esc(p.genre)}</span><h2>${esc(p.title)}</h2></div>
+    <div class="info"><div class="meta"><span class="match">${p.match||95}% Match</span><span>${p.year||''}</span><span>${rt}</span><span>${esc(p.release_date)}</span></div>
+    <div class="why">${why}</div>${b?`<div class="buzz">@${esc(b.user)}: ${esc(b.text).slice(0,90)}</div>`:''}</div></div>`}).join('');
+  [...document.querySelectorAll('.card')].forEach((c,k)=>setTimeout(()=>c.classList.add('show'),120+k*300));}
+</script></body></html>

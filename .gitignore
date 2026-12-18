@@ -1,0 +1,25 @@
+# secrets
+.env
+
+# personal data
+NetflixViewingHistory*.csv
+
+# copyrighted media
+*.mp3
+
+# generated
+pantry.json
+last_tonight.json
+last_result.json
+server.log
+__pycache__/
+.venv/
+.DS_Store
+
+# local extras
+.env.*
+!.env.example
+music.mp3
+context.md
+mockups/
+.claude/

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Netflix &amp; Chill</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e50914;--claude:#d97757;--apify:#97d700;--bg:#0b0b0b;--card:#181818;--mute:#8c8c8c}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
+body{background:radial-gradient(ellipse 80% 60% at 70% 0%,rgba(229,9,20,.18),transparent 70%),var(--bg);color:#fff;font-family:Inter,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+nav{display:flex;align-items:center;justify-content:space-between;padding:26px 64px 10px;flex:none}
+.logo{font:400 96px 'Bebas Neue';color:var(--red);letter-spacing:3px;line-height:.9;text-shadow:0 0 40px rgba(229,9,20,.35)}.logo span{color:#fff}
+.badges{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px;align-items:center;font-size:14px;color:var(--mute)}
+.pill{border-radius:4px;padding:6px 12px;font-weight:800;font-size:14px}
+.p-apify{background:var(--apify);color:#000}.p-claude{background:var(--claude);color:#fff}
+main{flex:1;display:grid;grid-template-columns:280px 1fr;gap:56px;padding:12px 64px 0;min-height:0;overflow:hidden}
+/* left: just plate + button */
+.side{display:flex;flex-direction:column;gap:14px;min-height:0;overflow:hidden}
+.plate{height:170px;flex:none;border-radius:10px;background:#141414 center/contain no-repeat;border:2px dashed #333;display:grid;place-items:center;cursor:pointer;color:var(--mute);text-align:center;font-size:15px}
+.plate.has{border:2px solid #2a2a2a}.plate.has span{display:none}
+.play{background:var(--red);color:#fff;border:0;border-radius:6px;padding:20px;font:800 22px Inter;cursor:pointer;transition:.2s}
+.play:hover{background:#f6121d;transform:scale(1.03)}.play:disabled{opacity:.55}
+.more{font-size:13px;color:var(--mute);cursor:pointer;text-align:center}
+.socials{display:none;gap:8px}.socials.on{display:flex}
+.socials input{flex:1;min-width:0;background:#1c1c1c;border:1px solid #333;color:#fff;border-radius:4px;padding:10px;font:600 14px Inter}
+/* hero */
+.hero{display:flex;flex-direction:column;min-height:0}
+.eyebrow{color:var(--claude);font-weight:800;letter-spacing:.18em;font-size:15px;text-transform:uppercase}
+h1{font:400 56px 'Bebas Neue';line-height:1;margin:10px 0 8px;letter-spacing:1px}
+.taste{font-size:17px;color:#cfcfcf;min-height:24px}.taste b{color:var(--claude)}
+.dish{font-size:14px;color:var(--mute);margin-top:6px;min-height:18px}.dish b{color:#fff}
+.stage{flex:1;min-height:0;margin-top:26px;padding-bottom:20px}
+.cards{height:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{background:var(--card);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;opacity:0;transform:translateY(30px) scale(.96);transition:.6s cubic-bezier(.2,.8,.2,1);box-shadow:0 14px 50px rgba(0,0,0,.7)}
+.card.show{opacity:1;transform:none}.card:hover{transform:scale(1.03);outline:2px solid #fff}
+.poster{flex:1;min-height:150px;position:relative;display:flex;align-items:flex-end;padding:18px}
+.poster h2{font:400 38px 'Bebas Neue';line-height:.95;text-shadow:0 3px 18px #000;position:relative}
+.badge{position:absolute;top:14px;left:14px;background:var(--red);font:400 18px 'Bebas Neue';padding:2px 9px;border-radius:2px;letter-spacing:1px}
+.genre{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.65);font-size:11px;font-weight:800;padding:4px 9px;border-radius:3px;letter-spacing:.12em;text-transform:uppercase}
+.info{padding:16px 18px 20px}
+.meta{display:flex;gap:12px;font-size:13px;color:var(--mute);font-weight:600}
+.match{color:#46d369;font-weight:800}
+.why{margin-top:10px;font-size:16px;line-height:1.45;font-weight:600;color:#e8e8e8}
+.why .because{color:var(--claude)}
+/* idle + cooking */
+.idle{height:100%;border:1px dashed #2a2a2a;border-radius:12px;display:grid;place-items:center;color:var(--mute);font-size:18px;text-align:center;line-height:1.8}
+.cook{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.kitchen-scene{position:relative;width:320px;height:200px}
+.pan{position:absolute;bottom:20px;left:50%;font-size:120px;transform:translateX(-50%);animation:toss 1.1s ease-in-out infinite;transform-origin:30% 80%}
+@keyframes toss{0%,100%{transform:translateX(-50%) rotate(0)}40%{transform:translateX(-50%) rotate(-14deg)}60%{transform:translateX(-50%) rotate(6deg)}}
+.fly{position:absolute;font-size:38px;left:50%;bottom:110px;animation:fly 1.1s ease-in-out infinite}
+.fly:nth-child(2){animation-delay:.25s;margin-left:-60px}.fly:nth-child(3){animation-delay:.5s;margin-left:40px}.fly:nth-child(4){animation-delay:.75s;margin-left:-15px}
+@keyframes fly{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:1}50%{transform:translateY(-110px) rotate(200deg)}100%{transform:translateY(0) rotate(360deg);opacity:0}}
+.steam{position:absolute;bottom:150px;left:50%;width:10px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);filter:blur(4px);animation:steam 2s infinite}
+.steam.b{margin-left:-40px;animation-delay:.7s}.steam.c{margin-left:40px;animation-delay:1.3s}
+@keyframes steam{0%{transform:translateY(0) scaleX(1);opacity:0}30%{opacity:1}100%{transform:translateY(-90px) scaleX(2.5);opacity:0}}
+.line{font:400 34px 'Bebas Neue';letter-spacing:1px;text-align:center;min-height:44px;transition:opacity .3s}
+.chef-sub{color:var(--mute);font-size:14px}
+.bar{width:420px;height:4px;background:#222;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;width:30%;background:linear-gradient(90deg,var(--red),var(--claude));animation:bar 1.6s ease-in-out infinite}
+@keyframes bar{0%{margin-left:-30%}100%{margin-left:100%}}
+/* claude chef */
+.chef{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:110px;height:130px;animation:bob 1.1s ease-in-out infinite}
+.chef svg.spark{position:absolute;bottom:0;left:5px;width:100px;height:100px;animation:spin 6s linear infinite;filter:drop-shadow(0 0 18px rgba(217,119,87,.6))}
+.chef .hat{position:absolute;top:0;left:50%;transform:translateX(-50%) rotate(-8deg);width:58px;height:44px}
+.chef .hat:before{content:"";position:absolute;bottom:0;left:6px;width:46px;height:16px;background:#fff;border-radius:3px}
+.chef .hat:after{content:"";position:absolute;top:0;left:0;width:58px;height:34px;background:#fff;border-radius:50% 50% 40% 40%;box-shadow:-14px 8px 0 -4px #fff,14px 8px 0 -4px #fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-10px)}}
+.kitchen-scene{height:270px!important}
+/* ledger */
+.ledger{margin-top:6px;border-left:3px solid var(--apify);padding:4px 0 4px 14px;display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.ledger h4{grid-column:1/-1;font-size:12px;letter-spacing:.16em;color:var(--apify);text-transform:uppercase}
+.stat .n{font:400 32px 'Bebas Neue';line-height:1;letter-spacing:1px}
+.stat .l{font-size:10px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;line-height:1.3}
+.stat.claude .n{color:var(--claude)}
+/* footer strip */
+footer{flex:none;display:flex;align-items:center;gap:22px;padding:12px 64px 18px;margin-top:8px;font-size:13px;color:var(--mute);border-top:1px solid #1c1c1c}
+.apify-strip{display:flex;align-items:center;gap:10px}
+.apify-strip b{font:400 30px 'Bebas Neue';color:var(--apify);letter-spacing:1px}
+.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:#333}.dots i.ok{background:#46d369}
+.np{margin-left:auto;cursor:pointer;display:flex;align-items:center;gap:8px}.np b{color:#fff}
+.eq{display:inline-flex;gap:2px;height:14px;align-items:flex-end}.eq i{width:3px;background:var(--red);height:3px}
+.eq.on i{animation:eq .7s infinite alternate}.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}.eq i:nth-child(4){animation-delay:.1s}
+@keyframes eq{from{height:3px}to{height:14px}}
+</style></head><body>
+<audio id="song" src="/music.mp3" preload="auto" loop></audio>
+<nav>
+  <div class="logo">NETFLIX <span>&amp; CHILL</span></div>
+  <div class="badges"><span id="clock"></span><span class="pill p-apify">⚡ Apify</span><span class="pill p-claude">✳ Claude</span></div>
+</nav>
+<main>
+  <aside class="side">
+    <label class="plate" id="plate"><input type="file" id="file" accept="image/*,.heic" hidden><span>🍽️<br>Drop your plate<br><small>optional</small></span></label>
+    <button class="play" id="go">▶ Play tonight</button>
+    <div class="more" id="more">+ add X / Instagram</div>
+    <div class="socials" id="socials"><input id="handle" placeholder="@X"><input id="insta" placeholder="@Insta"></div>
+    <div class="ledger" id="ledger"><h4>⚡ What we read for you</h4>
+      <div class="stat"><div class="n" id="s-nf">0</div><div class="l">Netflix titles</div></div>
+      <div class="stat"><div class="n" id="s-pg">0</div><div class="l">pages scraped</div></div>
+      <div class="stat"><div class="n" id="s-ch">0</div><div class="l">words read</div></div>
+      <div class="stat claude"><div class="n" id="s-pk">0</div><div class="l">picks by Claude</div></div>
+    </div>
+  </aside>
+  <section class="hero">
+    <div class="eyebrow" id="eyebrow">Your food is getting cold.</div>
+    <h1 id="h1">What are we watching tonight?</h1>
+    <div class="taste" id="taste"></div>
+    <div class="dish" id="dish"></div>
+    <div class="stage" id="stage"><div class="idle">Your Netflix history<br>× what just dropped on streaming<br>× your plate</div></div>
+  </section>
+</main>
+<footer>
+  <div class="apify-strip"><b id="count">…</b><span id="countlbl">items scraped live by Apify</span><span class="dots" id="dots"></span></div>
+  <span class="np" id="np"><span class="eq" id="eq"><i></i><i></i><i></i><i></i></span><b>Careless Whisper</b> · George Michael</span>
+</footer>
+<script>
+const $=id=>document.getElementById(id);let file=null;const song=$('song');
+const now=new Date(),day=now.getDay(),weekend=day==0||day==6||(day==5&&now.getHours()>=17);
+const bed=new Date(now);bed.setHours(23,0,0,0);if(bed<now)bed.setDate(bed.getDate()+1);const minsToBed=Math.round((bed-now)/6e4);
+const dayName=now.toLocaleDateString([],{weekday:'long'}),clk=now.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+$('clock').textContent=`${dayName} ${clk} · ${weekend?'weekend':'weeknight'}`;
+// music
+function fadeIn(){song.volume=0;song.play().catch(()=>{});$('eq').classList.add('on');let v=0;const f=setInterval(()=>{v=Math.min(1,v+.05);song.volume=v;if(v>=1)clearInterval(f)},120);}
+$('np').onclick=()=>{if(song.paused){fadeIn()}else{song.pause();$('eq').classList.remove('on')}};
+$('more').onclick=()=>{$('socials').classList.toggle('on')};
+$('file').onchange=e=>{file=e.target.files[0];if(!file)return;$('plate').style.backgroundImage=`url(${URL.createObjectURL(file)})`;$('plate').classList.add('has');};
+// pantry
+function setPantry(d){PANTRY_D=d;$('count').textContent=d.scraped_count||0;$('dots').innerHTML=(d.sources||[]).map(s=>`<i class="${s.ok?'ok':''}" title="${s.name}"></i>`).join('');}
+async function poll(){try{const d=await (await fetch('/api/status')).json();setPantry(d);$('countlbl').textContent=d.ready?'items scraped live by Apify':'Apify is scraping…';if(!d.ready)setTimeout(poll,3000);}catch(e){setTimeout(poll,3000)}}poll();
+// cooking animation
+const lines=[
+ ['Marinating 726 Netflix titles…','you really did rewatch The Proposal'],
+ ['Tasting the Rotten Tomatoes…','still fresh, thankfully'],
+ ['Apify is raiding JustWatch’s fridge…','what dropped on Netflix, Max & Prime'],
+ ['Flambéing the rom-coms…','careful, Ryan Reynolds is flammable'],
+ ['Asking X what people think…','ignoring the hot takes, keeping the spicy ones'],
+ ['Seasoning with a pinch of Statham…','nobody puts Statham in a corner'],
+ ['Claude is plating your menu…','chef’s kiss incoming'],
+];
+const SPARK='<svg class="spark" viewBox="0 0 100 100">'+Array.from({length:12},(_,i)=>`<rect x="46" y="4" width="8" height="40" rx="4" fill="#d97757" transform="rotate(${i*30} 50 50)"/>`).join('')+'<circle cx="50" cy="50" r="10" fill="#d97757"/></svg>';
+let PANTRY_D={sources:[]};
+function stats(d){const src=d.sources||[];
+  const nf=(src.find(s=>s.name.startsWith('Netflix'))||{}).items||726;
+  const pages=src.filter(s=>/k chars/.test(s.note||'')).length+(src.some(s=>s.name.startsWith('Google')&&s.ok)?1:0);
+  const words=Math.round(src.reduce((a,s)=>{const m=/(\d+)k chars/.exec(s.note||'');return a+(m?+m[1]*1000:0)},0)/6);
+  return {nf,pages,words,picks:(d.picks||[]).length};}
+function countTo(id,to,ms){const el=$(id),from=+el.dataset.v||0,t0=performance.now();el.dataset.v=to;
+  (function f(now){const k=Math.min(1,(now-t0)/ms);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3))).toLocaleString();if(k<1)requestAnimationFrame(f)})(t0);}
+function ledger(d,ms){const s=stats(d);countTo('s-nf',s.nf,ms);countTo('s-pg',s.pages,ms);countTo('s-ch',s.words,ms);countTo('s-pk',s.picks,ms);}
+const flyers=['🍿','🎬','🍅','🎞️','🌶️','⭐','🧀','🎥'];
+function cooking(){
+  $('stage').innerHTML=`<div class="cook"><div class="kitchen-scene"><span class="steam"></span><span class="steam b"></span><span class="steam c"></span>
+   <div>${[0,1,2,3].map(i=>`<span class="fly">${flyers[Math.floor(Math.random()*flyers.length)]}</span>`).join('')}</div><div class="pan">🍳</div><div class="chef"><div class="hat"></div>${SPARK}</div></div>
+   <div class="line" id="line">${lines[0][0]}</div><div class="chef-sub" id="sub">${lines[0][1]}</div><div class="bar"><i></i></div></div>`;
+  let i=0;return setInterval(()=>{i=(i+1)%lines.length;const l=$('line');if(!l)return;l.style.opacity=0;setTimeout(()=>{l.textContent=lines[i][0];$('sub').textContent=lines[i][1];l.style.opacity=1;
+    document.querySelectorAll('.fly').forEach(f=>f.textContent=flyers[Math.floor(Math.random()*flyers.length)]);},300)},2800);
+}
+$('go').onclick=async()=>{
+  if(song.paused)fadeIn();
+  $('go').disabled=true;$('go').textContent='👨‍🍳 Cooking…';const t=cooking();
+  ['s-nf','s-pg','s-ch','s-pk'].forEach(i=>{$(i).dataset.v=0;$(i).textContent='0'});ledger(PANTRY_D,9000);
+  const fd=new FormData();if(file)fd.append('photo',file);fd.append('handle',$('handle').value);fd.append('insta',$('insta').value);
+  fd.append('when',`${dayName} ${clk}`);fd.append('mins_to_bed',minsToBed);fd.append('weekend',weekend?'1':'0');
+  try{const d=await (await fetch('/api/tonight',{method:'POST',body:fd})).json();clearInterval(t);if(d.error)throw new Error(d.error);render(d);}
+  catch(e){clearInterval(t);$('stage').innerHTML=`<div class="idle">😬 ${esc(e.message)}</div>`}
+  $('go').disabled=false;$('go').textContent='▶ Play again';};
+function esc(s){return String(s||'').replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}
+const grads=['linear-gradient(160deg,#3b0a0a,#b20710 55%,#1a0000)','linear-gradient(160deg,#2b1a05,#d97757 55%,#1a0f00)','linear-gradient(160deg,#050a1f,#1f3c88 55%,#000)'];
+function render(d){
+  $('eyebrow').textContent='Your food is getting cold. Here’s tonight’s menu';$('h1').textContent=d.headline||'Tonight';
+  $('taste').innerHTML=d.taste?`<b>Your taste:</b> ${esc(d.taste)}`:'';
+  $('dish').innerHTML=d.dish&&d.dish.name?`🍽️ Paired with your <b>${esc(d.dish.name)}</b>: ${esc(d.dish.note)}`:'';
+  setPantry(d);ledger(d,1500);
+  $('stage').innerHTML='<div class="cards">'+(d.picks||[]).map((p,k)=>{const why=esc(p.why).replace(/^Because you[^,]*,?/,m=>`<span class="because">${m}</span>`);
+    const rt=p.runtime_min?`${Math.floor(p.runtime_min/60)}h ${p.runtime_min%60}m`:'';
+    const bg=p.poster?`linear-gradient(180deg,transparent 45%,rgba(0,0,0,.92)),url(${p.poster}) center/cover`:grads[k%3];
+    return `<div class="card"><div class="poster" style="background:${bg}"><span class="badge">${esc(p.platform)}</span><span class="genre">${esc(p.genre)}</span><h2>${esc(p.title)}</h2></div>
+    <div class="info"><div class="meta"><span class="match">${p.match||95}% Match</span><span>${p.year||''}</span><span>${rt}</span></div>
+    <div class="why">${why}</div></div></div>`}).join('')+'</div>';
+  [...document.querySelectorAll('.card')].forEach((c,k)=>setTimeout(()=>c.classList.add('show'),150+k*350));}
+</script></body></html>

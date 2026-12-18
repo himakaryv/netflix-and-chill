@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netflix &amp; Chill · your plate picks the movie</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,800;0,900;1,700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0908;--card:#171411;--line:#2e2822;--gold:#f2b84b;--gold2:#ffd98a;--ember:#e8613a;--cream:#f5ead8;--mute:#a89c8a;--green:#6fd08c;
+--serif:'Playfair Display',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:radial-gradient(ellipse 70% 50% at 30% 0%,rgba(242,184,75,.13),transparent 70%),var(--bg);color:var(--cream);font-family:var(--sans);overflow:hidden;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none;opacity:.08;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-3%,2%)}66%{transform:translate(2%,-3%)}}
+.bulbs{height:12px;flex:none;background:radial-gradient(circle,var(--gold2) 3px,transparent 4px) 0 50%/24px 12px repeat-x;animation:bulbs 1.2s linear infinite;filter:drop-shadow(0 0 6px var(--gold))}
+@keyframes bulbs{to{background-position:24px 50%}}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 36px;flex:none}
+.logo{font-family:var(--serif);font-weight:900;font-size:34px}.logo span{color:#e50914}.logo i{color:var(--gold);font-weight:700}
+.clock{font-family:var(--mono);color:var(--mute);font-size:16px;text-align:right}.clock b{color:var(--gold);font-size:20px}
+main{flex:1;display:grid;grid-template-columns:400px 1fr;gap:30px;padding:8px 36px 0;min-height:0}
+/* left */
+.left{display:flex;flex-direction:column;gap:14px;min-height:0}
+.drop{flex:1;min-height:200px;border:2.5px dashed rgba(242,184,75,.55);border-radius:22px;display:grid;place-items:center;text-align:center;cursor:pointer;position:relative;overflow:hidden;background:rgba(242,184,75,.04)}
+.drop:hover{border-color:var(--gold)}
+.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.drop .hint{font-family:var(--serif);font-size:30px;font-weight:800}.drop .hint small{display:block;font:500 14px var(--mono);color:var(--mute);margin-top:8px}
+.row{display:flex;gap:10px}
+input[type=text]{flex:1;background:var(--card);border:1.5px solid var(--line);color:var(--cream);border-radius:999px;padding:14px 18px;font:600 17px var(--sans);outline:none}
+input[type=text]:focus{border-color:var(--gold)}
+.btn{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1206;font:800 19px var(--sans);padding:16px;border-radius:999px;border:0;cursor:pointer;box-shadow:0 10px 36px rgba(242,184,75,.3);width:100%}
+.btn:disabled{opacity:.6;cursor:wait}
+.chef{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:14px 16px;display:none}
+.chef .q{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.35}
+.tags{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.tag{font:500 13px var(--mono);color:var(--gold);border:1px solid rgba(242,184,75,.4);padding:3px 10px;border-radius:999px}
+/* right */
+.right{display:flex;flex-direction:column;min-height:0}
+.headline{font-family:var(--serif);font-weight:900;font-size:56px;line-height:1.02}.headline em{color:var(--gold)}
+.sub{color:var(--mute);font-size:19px;margin:10px 0 16px;min-height:26px}
+.sub b{color:var(--cream)}
+.timer{display:inline-block;font:500 15px var(--mono);color:var(--ember);border:1px solid var(--ember);border-radius:999px;padding:4px 12px;margin-left:8px}
+.picks{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;min-height:0}
+.pick{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;opacity:0;transform:translateY(24px);transition:.6s cubic-bezier(.2,.8,.2,1)}
+.pick.show{opacity:1;transform:none}
+.poster{height:38%;min-height:110px;display:flex;align-items:flex-end;padding:14px 16px;position:relative}
+.poster .g{position:absolute;top:12px;left:14px;font:700 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:999px}
+.poster h3{font-family:var(--serif);font-weight:900;font-size:30px;line-height:1.05;text-shadow:0 2px 20px rgba(0,0,0,.6);position:relative}
+.pbody{padding:14px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.meta{font:500 14px var(--mono);color:var(--mute)}
+.why{font-size:17px;line-height:1.4;flex:1}
+.plat{display:flex;gap:6px;flex-wrap:wrap}
+.plat span{font:700 13px var(--sans);background:#e50914;color:#fff;padding:4px 10px;border-radius:6px}
+.plat span.max{background:#5b2ee6}.plat span.pv{background:#00a8e1}.plat span.o{background:#3a332c}
+.empty{grid-column:1/-1;display:grid;place-items:center;border:1px dashed var(--line);border-radius:20px;color:var(--mute);font-size:20px;text-align:center;padding:20px}
+.loader{font-family:var(--mono);color:var(--gold);font-size:19px}
+footer{flex:none;display:flex;gap:10px;align-items:center;padding:12px 36px 16px;font:500 13px var(--mono);color:var(--mute);flex-wrap:wrap}
+.pill{border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.pill.ok{color:var(--green);border-color:rgba(111,208,140,.4)}.pill.bad{color:var(--ember);border-color:rgba(232,97,58,.4)}
+.album{margin-left:auto;color:var(--cream)}
+</style>
+</head>
+<body>
+<div class="bulbs"></div>
+<header>
+  <div class="logo"><span>Netflix</span> <i>&amp;</i> Chill</div>
+  <div class="clock"><b id="now"></b><br><span id="rule"></span></div>
+</header>
+
+<main>
+  <section class="left">
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="image/*,.heic" hidden>
+      <div class="hint" id="hint">🍽️ Drop your plate<small>photo of what you just cooked</small></div>
+    </label>
+    <div class="row"><input type="text" id="handle" placeholder="@your X handle"></div>
+    <button class="btn" id="go">🎬 Pick my movie</button>
+    <div class="chef" id="chef"><div class="q" id="compliment"></div><div class="tags" id="tags"></div></div>
+  </section>
+
+  <section class="right">
+    <div class="headline">Your food is getting cold.<br><em>Let's pick a movie.</em></div>
+    <div class="sub" id="sub">No shorts. No random creator videos. Just drama, laughs or action.</div>
+    <div class="picks" id="picks"><div class="empty">Snap your dish → Claude tastes it, reads your Netflix &amp; X,<br>Apify checks where it's streaming tonight.</div></div>
+  </section>
+</main>
+
+<footer id="foot">
+  <span class="pill" id="p-nf">Netflix history</span>
+  <span class="pill" id="p-x">Apify · X scraper</span>
+  <span class="pill" id="p-st">Apify · where to stream</span>
+  <span class="pill">Claude · vision + taste</span>
+  <span class="album" id="album"></span>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+let file = null;
+
+// --- time context ---
+const now = new Date(), day = now.getDay(), weekend = day === 0 || day === 6 || (day === 5 && now.getHours() >= 17);
+const bed = new Date(now); bed.setHours(23, 0, 0, 0); if (bed < now) bed.setDate(bed.getDate() + 1);
+const minsToBed = Math.round((bed - now) / 60000);
+const dayName = now.toLocaleDateString([], {weekday: 'long'}), clock = now.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'});
+$('now').textContent = `${dayName} · ${clock}`;
+const maxRun = Math.max(85, minsToBed - 20);
+$('rule').textContent = weekend ? 'weekend · stay up late' : `weeknight · under ${Math.floor(maxRun/60)}h ${maxRun%60}m, bed by 11`;
+
+// --- photo ---
+$('file').onchange = e => setFile(e.target.files[0]);
+['dragover','drop'].forEach(ev => $('drop').addEventListener(ev, e => { e.preventDefault(); if (ev === 'drop') setFile(e.dataTransfer.files[0]); }));
+function setFile(f) {
+  if (!f) return; file = f;
+  const old = $('drop').querySelector('img'); if (old) old.remove();
+  const img = new Image(); img.src = URL.createObjectURL(f);
+  img.onerror = () => { $('hint').innerHTML = `📸 ${f.name}<small>ready (HEIC: preview not supported in browser)</small>`; img.remove(); };
+  img.onload = () => $('hint').style.display = 'none';
+  $('drop').appendChild(img);
+}
+
+// --- go ---
+const steps = ['🍜 Claude is tasting your plate…', '🐦 Apify is reading your X feed…', '📺 Scanning your Netflix history…', '🎬 Pairing flavors with films…', '📡 Apify checking where it streams tonight…'];
+$('go').onclick = async () => {
+  if (!file) { $('hint').innerHTML = '👆 Drop a photo first<small>JPG, PNG or iPhone HEIC</small>'; return; }
+  $('go').disabled = true; $('chef').style.display = 'none';
+  let i = 0; $('picks').innerHTML = `<div class="empty loader" id="ld">${steps[0]}</div>`;
+  const tick = setInterval(() => { i = (i + 1) % steps.length; const l = $('ld'); if (l) l.textContent = steps[i]; }, 2600);
+  const fd = new FormData();
+  fd.append('photo', file); fd.append('handle', $('handle').value);
+  fd.append('when', `${dayName} ${clock}`); fd.append('mins_to_bed', minsToBed); fd.append('weekend', weekend ? '1' : '0');
+  try {
+    const r = await fetch('/api/pair', {method: 'POST', body: fd}); const d = await r.json();
+    clearInterval(tick);
+    if (d.error) throw new Error(d.error);
+    render(d);
+  } catch (e) { clearInterval(tick); $('picks').innerHTML = `<div class="empty">😬 ${e.message}</div>`; }
+  $('go').disabled = false;
+};
+
+const posters = {Drama: 'linear-gradient(135deg,#5a1e12,#c2532c 60%,#f2b84b)', Laughs: 'linear-gradient(135deg,#1d3b2a,#3f9b62 60%,#ffd98a)', Action: 'linear-gradient(135deg,#0d0d14,#2b2f6b 55%,#e8613a)'};
+const cls = p => p === 'Netflix' ? '' : p === 'Max' ? 'max' : p === 'Prime Video' ? 'pv' : 'o';
+let cool;
+function render(d) {
+  $('compliment').textContent = `“${d.compliment}”`;
+  $('tags').innerHTML = (d.tags || []).map(t => `<span class="tag">#${t}</span>`).join('');
+  $('chef').style.display = 'block';
+  let m = d.cool_minutes || 9, s = 0; clearInterval(cool);
+  const sub = () => `<b>${d.dish}</b> · ${d.taste || ''} <span class="timer">🔥 perfect for ${m}:${String(s).padStart(2,'0')}</span>`;
+  $('sub').innerHTML = sub();
+  cool = setInterval(() => { if (s === 0) { if (m === 0) return clearInterval(cool); m--; s = 59; } else s--; $('sub').innerHTML = sub(); }, 1000);
+  $('picks').innerHTML = (d.picks || []).map(p => `
+    <div class="pick"><div class="poster" style="background:${posters[p.genre] || posters.Drama}">
+      <span class="g">${p.genre}</span><h3>${p.title}</h3></div>
+      <div class="pbody"><div class="meta">${p.year} · ${Math.floor(p.runtime_min/60)}h ${p.runtime_min%60}m</div>
+      <div class="why">${p.why}</div>
+      <div class="plat">${(p.streaming && p.streaming.length ? p.streaming : ['Check JustWatch']).map(x => `<span class="${cls(x)}">▶ ${x}</span>`).join('')}</div></div></div>`).join('');
+  [...document.querySelectorAll('.pick')].forEach((el, i) => setTimeout(() => el.classList.add('show'), 150 + i * 350));
+  const S = d.sources || {}, pill = (id, label, o) => { $(id).className = 'pill ' + (o && o.ok ? 'ok' : 'bad'); $(id).textContent = `${o && o.ok ? '✓' : '✗'} ${label}${o && o.note ? ' · ' + o.note : ''}${o && o.secs ? ' · ' + o.secs + 's' : ''}`; };
+  pill('p-nf', 'Netflix', S.netflix); pill('p-x', 'Apify X', S.x); pill('p-st', 'Apify streaming', S.stream);
+  $('album').textContent = d.album ? `🎧 while you plate: ${d.album}` : '';
+}
+</script>
+</body>
+</html>
